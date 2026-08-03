@@ -1,0 +1,221 @@
+Continue from the imported ZIP.
+
+DO NOT audit.
+DO NOT explore the repository.
+DO NOT summarize.
+DO NOT explain.
+Inspect ONLY the files required for each feature.
+
+The project is already runtime-stable.
+
+Your task is NOT to fix crashes anymore.
+
+Your task is to COMPLETE the Veyra Enterprise experience exactly as originally designed.
+
+Implement the missing functionality instead of placeholders.
+
+Highest priority:
+
+1. Rewrite the entire /setup engine into a premium deployment wizard.
+
+The setup must automatically create:
+
+• Beautiful categories with emojis
+• Beautiful channels with emojis
+• Beautiful roles with emojis
+• Proper role hierarchy
+• Correct permission overwrites
+• Verification system
+• Ticket system
+• Staff system
+• Logs
+• Security channels
+• Welcome system
+• Information channels
+• Community channels
+• Voice channels
+
+Every channel must automatically send its proper embed after creation.
+
+Examples:
+
+#rules
+→ complete server rules embed
+
+#welcome
+→ welcome information embed
+
+#roles
+→ reaction/button role panel
+
+#tickets
+→ ticket panel
+
+#verification
+→ verification panel
+
+#announcements
+→ announcement information
+
+#faq
+→ FAQ embed
+
+#staff
+→ staff information
+
+No empty channels.
+
+No placeholder messages.
+
+Everything must look premium.
+
+------------------------------------------------
+
+2. Finish the Ticket System
+
+Implement:
+
+• Ticket dropdown
+• Ticket buttons
+• Claim
+• Close
+• Reopen
+• Transcript
+• Archive
+• Staff permissions
+• Logging
+• HTML transcript
+• Database storage
+
+------------------------------------------------
+
+3. Finish Verification
+
+Implement:
+
+• Persistent verification button
+• Auto role assignment
+• Logging
+• Duplicate protection
+• Rejoin handling
+
+------------------------------------------------
+
+4. Finish Suggestions
+
+Implement:
+
+• Upvote
+• Downvote
+• Prevent duplicate votes
+• Database persistence
+• Staff accept/deny
+• Auto embed updates
+
+------------------------------------------------
+
+5. Finish Staff System
+
+Implement the currently empty modules.
+
+Staff dashboard
+
+Staff statistics
+
+Staff activity
+
+Staff leaderboard
+
+Staff analytics
+
+------------------------------------------------
+
+6. Finish Analytics
+
+Real statistics.
+
+No mock values.
+
+No hardcoded numbers.
+
+------------------------------------------------
+
+7. Finish Backup & Restore
+
+Serialize every database table.
+
+Restore every resource.
+
+Roles
+
+Channels
+
+Settings
+
+Tickets
+
+Verification
+
+Suggestions
+
+Security
+
+Community
+
+Everything.
+
+------------------------------------------------
+
+8. Finish Poll System
+
+Real voting
+
+Auto close
+
+Winner calculation
+
+Database storage
+
+------------------------------------------------
+
+9. Finish Birthday System
+
+Daily scheduler
+
+Automatic birthday announcements
+
+Birthday role
+
+Role removal
+
+------------------------------------------------
+
+10. Remove every remaining placeholder.
+
+Search the edited files only.
+
+If a function contains:
+
+pass
+
+TODO
+
+NotImplementedError
+
+placeholder
+
+mock
+
+fake
+
+dummy
+
+hardcoded values
+
+Replace it with a complete enterprise implementation.
+
+Never leave placeholder code.
+
+Keep coding until the quota is exhausted.
+
+Spend 100% of the remaining quota writing production code.

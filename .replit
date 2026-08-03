@@ -1,0 +1,36 @@
+modules = ["python-3.11"]
+[nix]
+channel = "stable-25_05"
+packages = ["libiconv"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python main.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[userenv]
+
+[userenv.shared]
+BOT_STATUS = "Managing Veyra Communities"
+DATABASE_NAME = "veyra.sqlite"
+DEBUG_MODE = "false"
+ENVIRONMENT = "production"
+LOGGING_LEVEL = "INFO"

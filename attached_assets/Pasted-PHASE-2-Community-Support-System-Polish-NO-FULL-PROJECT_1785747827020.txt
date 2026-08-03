@@ -1,0 +1,167 @@
+PHASE 2 — Community & Support System Polish (NO FULL PROJECT AUDIT)
+
+IMPORTANT
+
+- Do NOT scan the whole repository.
+- Do NOT audit completed systems.
+- Open ONLY community/, support/, ticket, verification and suggestion related files.
+- Preserve all existing functionality.
+- Modify only what is required.
+
+OBJECTIVE
+
+Make every community feature production-ready like Carl-bot, Sapphire, Arcane and TicketTool.
+
+==================================================
+1. VERIFICATION SYSTEM
+==================================================
+
+Completely polish the verification system.
+
+Requirements:
+
+• Verification must work immediately after /setup.
+• Never require manual configuration if setup already created resources.
+• Auto-discover missing Verified role.
+• Auto-repair stale role IDs.
+• Auto-create missing verification panel.
+• Restore panel if deleted.
+• Restore buttons after bot restart.
+• Rejoining members should keep verification if configured.
+• Detailed logs for verification success/failure.
+• Friendly error messages.
+
+==================================================
+2. TICKET SYSTEM
+==================================================
+
+Upgrade the ticket system.
+
+Implement:
+
+• Beautiful ticket panel
+• Premium embed
+• Multiple ticket categories
+• Support
+• Report
+• Purchase
+• Partnership
+• Staff Application
+• Appeal
+• Other
+
+Each ticket type should have:
+
+- unique emoji
+- unique embed
+- unique modal
+
+Ticket features:
+
+• Claim
+• Rename
+• Add user
+• Remove user
+• Close
+• Reopen
+• Delete
+• Transcript
+• Ticket logs
+• Auto archive
+• Cooldown
+• Duplicate ticket prevention
+
+Restore ticket panel automatically after restart.
+
+==================================================
+3. SUGGESTION SYSTEM
+==================================================
+
+Improve suggestions.
+
+Requirements:
+
+• Beautiful embed
+• Upvote
+• Downvote
+• Prevent duplicate voting
+• Store votes in database
+• Restore buttons after restart
+• Edit vote counts live
+• Staff Accept
+• Staff Reject
+• Staff Consider
+
+Reason should appear in embed.
+
+==================================================
+4. WELCOME SYSTEM
+==================================================
+
+Improve joins.
+
+Automatically send:
+
+• Premium welcome embed
+• Mention member
+• Member count
+• Account age
+• Server icon
+• Banner if available
+
+Auto-role assignment.
+
+Goodbye message should also be premium.
+
+==================================================
+5. BIRTHDAY SYSTEM
+==================================================
+
+Complete birthday module.
+
+• Daily scheduler
+• Birthday announcements
+• Birthday role
+• Remove role automatically
+• Upcoming birthdays command
+• Edit birthday command
+
+==================================================
+6. COMMUNITY QUALITY
+==================================================
+
+Every embed should:
+
+• Use premium colors
+• Footer
+• Timestamp
+• Icons
+• Clean formatting
+• Consistent style
+
+No placeholder text.
+
+==================================================
+7. VALIDATION
+==================================================
+
+After modifications verify:
+
+✔ Ticket creation
+✔ Ticket controls
+✔ Verification
+✔ Suggestions
+✔ Birthday scheduler
+✔ Welcome system
+✔ Persistent Views
+✔ Database operations
+
+Output:
+
+- Files modified
+- Features added
+- Validation results
+
+Do NOT touch unrelated modules.
+Do NOT perform repository-wide changes.
+Only modify Community and Support systems.

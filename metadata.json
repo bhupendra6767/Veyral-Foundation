@@ -1,0 +1,6 @@
+{
+  "name": "Veyra Foundation",
+  "description": "Enterprise Foundation for the Veyra Discord Community Platform (Python Bot Codebase).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

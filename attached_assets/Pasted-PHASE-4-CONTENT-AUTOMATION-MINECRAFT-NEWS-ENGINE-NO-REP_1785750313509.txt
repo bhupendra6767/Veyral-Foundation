@@ -1,0 +1,226 @@
+PHASE 4 — CONTENT AUTOMATION & MINECRAFT NEWS ENGINE (NO REPOSITORY-WIDE AUDIT)
+
+IMPORTANT
+
+The project has already been indexed.
+
+DO NOT:
+- Scan the entire repository.
+- Audit completed modules.
+- Rewrite Security, Community, Support, Infrastructure or Release modules.
+
+ONLY open:
+
+content/
+content database
+content scheduler
+content ui
+rss modules
+api clients
+
+Everything else is already complete.
+
+==================================================
+
+OBJECTIVE
+
+Turn Veyra into a fully automatic Minecraft News & Content Bot similar to top Minecraft community bots.
+
+Everything should work automatically after setup.
+
+==================================================
+PART 1 — RSS ENGINE
+==================================================
+
+Create a universal RSS engine.
+
+Support:
+
+• Mojang News
+• Minecraft.net
+• Modrinth
+• CurseForge
+• Spigot
+• PaperMC
+• Purpur
+• Fabric
+• Quilt
+• Sponge
+
+Requirements:
+
+• Automatic polling
+• Duplicate prevention
+• Last-post tracking
+• Retry system
+• Rate limit handling
+• Feed validation
+• Rich embeds
+
+==================================================
+PART 2 — YOUTUBE ENGINE
+==================================================
+
+Support unlimited YouTube channels.
+
+Commands:
+
+/content youtube add
+/content youtube remove
+/content youtube list
+
+Automatically post:
+
+• New uploads
+• Shorts
+• Live streams
+• Premieres
+
+Embed should contain:
+
+• Thumbnail
+• Duration
+• Channel
+• Upload date
+• Description
+• Button
+
+==================================================
+PART 3 — REDDIT ENGINE
+==================================================
+
+Support:
+
+r/Minecraft
+r/Admincraft
+r/feedthebeast
+r/MinecraftCommands
+r/MinecraftBuddies
+
+Commands:
+
+/content reddit add
+/content reddit remove
+
+Automatically detect:
+
+• Hot
+• Top
+• Rising
+
+Prevent duplicates.
+
+==================================================
+PART 4 — GITHUB ENGINE
+==================================================
+
+Track repositories.
+
+Examples:
+
+PaperMC
+Purpur
+FabricMC
+Velocity
+LuckPerms
+Geyser
+
+Automatically post:
+
+• Releases
+• Tags
+• Commits
+• Changelogs
+
+==================================================
+PART 5 — MINECRAFT SERVER STATUS
+==================================================
+
+Create:
+
+/server add
+/server remove
+/server list
+/server status
+
+Automatically monitor:
+
+• Online status
+• Players
+• MOTD
+• Version
+• Ping
+
+Post alerts if server goes offline.
+
+==================================================
+PART 6 — CONTENT ROUTING
+==================================================
+
+Allow every source to choose its own channel.
+
+Examples:
+
+Minecraft News
+Plugins
+Mods
+Resource Packs
+Datapacks
+YouTube
+GitHub
+Reddit
+Server Status
+
+Everything configurable.
+
+==================================================
+PART 7 — SCHEDULER
+==================================================
+
+Scheduler should:
+
+• Recover after restart
+• Never duplicate posts
+• Cache requests
+• Respect API limits
+• Retry failures
+• Log errors
+
+==================================================
+PART 8 — PREMIUM EMBEDS
+==================================================
+
+Every content type should have unique premium embeds.
+
+Include:
+
+• Colors
+• Icons
+• Footer
+• Timestamp
+• Buttons
+• Images
+• Thumbnails
+
+==================================================
+PART 9 — VALIDATION
+
+Validate:
+
+✔ RSS
+✔ Reddit
+✔ GitHub
+✔ YouTube
+✔ Scheduler
+✔ Database
+✔ Duplicate prevention
+✔ Startup recovery
+
+Output only:
+
+• Files modified
+• Features implemented
+• Validation
+
+DO NOT touch unrelated modules.
+ONLY modify the Content system.

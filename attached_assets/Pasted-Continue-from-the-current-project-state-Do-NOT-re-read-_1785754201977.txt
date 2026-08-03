@@ -1,0 +1,181 @@
+Continue from the current project state. Do NOT re-read or re-audit the entire codebase. Assume Phase 5A is already complete and ONLY modify the files that are required.
+
+Current completed work:
+- execute_rebuild()
+- Improved execute_setup()
+- Improved execute_repair()
+- Improved execute_reset()
+- /rebuild slash command
+- Better setup/repair/reset embeds
+- Logging, skipped/failed counts, execution time
+
+Your task is ONLY to implement these production-polish features.
+
+=========================================
+1. COMPLETE PANEL RESTORATION
+=========================================
+
+Extend /rebuild and /repair so they verify every required Discord message.
+
+If missing, automatically recreate:
+
+• Verification Panel
+• Ticket Panel
+• Suggestions Guide
+• Rules Embed
+• Welcome Embed
+• Information Embed
+• FAQ Embed
+• Server Guide Embed
+
+Do NOT duplicate existing panels.
+
+Search by:
+- Stored Message ID
+- Message content
+- Embed footer identifier
+
+If missing:
+Recreate it automatically.
+
+=========================================
+2. CHANNEL CONTENT AUDIT
+=========================================
+
+Every important channel should contain useful content.
+
+Examples:
+
+#rules
+- Complete server rules
+- Punishment information
+- Appeal guide
+
+#verification
+- Verification instructions
+- Button
+- Benefits after verification
+
+#tickets
+- Ticket guide
+- Department explanation
+- Support hours
+
+#faq
+- Frequently asked questions
+
+#announcements
+- Placeholder announcement
+
+#updates
+- Changelog template
+
+#giveaways
+- Giveaway guide
+
+#partnerships
+- Partnership requirements
+
+If any message is missing,
+/repair recreates it.
+
+=========================================
+3. CHANNEL TOPIC AUDIT
+=========================================
+
+Repair every channel topic.
+
+If topic differs from the official version:
+
+Update it.
+
+Topics should be premium.
+
+Not one sentence.
+
+Use detailed Discord-style descriptions.
+
+=========================================
+4. ROLE AUDIT
+=========================================
+
+Repair:
+
+Role names
+
+Role emojis
+
+Role colors
+
+Role position
+
+Mentionable state
+
+Hoist state
+
+Permissions
+
+If any role differs from the official configuration:
+
+Repair it.
+
+=========================================
+5. CATEGORY AUDIT
+=========================================
+
+Repair:
+
+Category order
+
+Permissions
+
+Position
+
+Channel ordering
+
+=========================================
+6. DATABASE SELF-HEALING
+=========================================
+
+If database contains IDs that no longer exist:
+
+Automatically remove them.
+
+If Discord objects exist but DB is missing IDs:
+
+Automatically save them.
+
+=========================================
+7. RESULT SUMMARY
+=========================================
+
+Every repair/rebuild should display:
+
+Created:
+Updated:
+Repaired:
+Panels Restored:
+Messages Recreated:
+Topics Updated:
+Roles Fixed:
+Permissions Fixed:
+Database Fixed:
+Skipped:
+Failed:
+Execution Time
+
+=========================================
+RULES
+=========================================
+
+Do NOT modify unrelated modules.
+
+Do NOT perform another full project audit.
+
+Do NOT rewrite existing working code.
+
+Only extend Phase 5A.
+
+Preserve coding style.
+
+Run syntax validation only on modified files.

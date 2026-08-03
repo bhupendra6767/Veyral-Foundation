@@ -1,0 +1,245 @@
+This project is now entering the FINAL PRODUCTION POLISH phase.
+
+DO NOT redesign the project.
+DO NOT audit the repository.
+DO NOT rewrite existing systems.
+DO NOT create placeholder code.
+
+The bot already works.
+
+Your job is to transform it into a production-ready premium Discord bot.
+
+====================================================
+OBJECTIVE
+====================================================
+
+Imagine this bot is being deployed to a real public Discord server with thousands of members.
+
+Every command must work immediately after running /setup.
+
+Nothing should require hidden manual configuration.
+
+There should be no confusing messages such as:
+
+"Founder must use /community configure"
+
+unless absolutely necessary.
+
+====================================================
+1. REMOVE CONFIGURATION DEPENDENCIES
+====================================================
+
+Search every module for checks that require manual configuration.
+
+Examples:
+
+Founder must configure...
+
+Run /community configure
+
+Missing configuration
+
+Setup required
+
+Guild not configured
+
+Database not initialized
+
+Replace these with automatic initialization whenever possible.
+
+If configuration is missing:
+
+• create default configuration
+• save it automatically
+• continue execution
+
+Never make the founder manually configure something that the bot can configure itself.
+
+====================================================
+2. COMPLETE THE SETUP EXPERIENCE
+====================================================
+
+After running /setup, EVERYTHING should be ready.
+
+Verification
+
+Tickets
+
+Suggestions
+
+Logging
+
+Welcome
+
+Roles
+
+Permissions
+
+Dashboards
+
+Birthday
+
+Security
+
+Operations
+
+Community
+
+Announcements
+
+Every required database row should already exist.
+
+====================================================
+3. PREMIUM CHANNEL DESCRIPTIONS
+====================================================
+
+Rewrite every category and channel description.
+
+Current descriptions are too short.
+
+Examples like:
+
+"Verify here"
+
+"Rules"
+
+"Tickets"
+
+are unacceptable.
+
+Every description should be attractive, premium, informative and professionally written.
+
+Example style:
+
+🔐 Complete the verification process to unlock the full Veyra Community experience and gain access to all public channels.
+
+🎫 Need help? Open a private support ticket and our staff team will assist you as quickly as possible.
+
+📢 Stay updated with important announcements, server news, events and community updates.
+
+Each description should match the purpose of its channel.
+
+====================================================
+4. PREMIUM EMBEDS
+====================================================
+
+Every automatically generated embed should include:
+
+• title
+• description
+• emojis
+• color
+• footer
+• timestamp
+• thumbnails/icons when appropriate
+
+No plain text.
+
+No empty embeds.
+
+No placeholder embeds.
+
+====================================================
+5. PROFESSIONAL SERVER EXPERIENCE
+====================================================
+
+Every created channel should immediately receive its proper message.
+
+Examples:
+
+Rules channel
+→ Complete server rules
+
+Verification
+→ Verification panel
+
+Tickets
+→ Ticket panel
+
+Roles
+→ Role panel
+
+FAQ
+→ FAQ
+
+Welcome
+→ Welcome guide
+
+Staff
+→ Staff guide
+
+Suggestions
+→ Suggestion instructions
+
+Announcements
+→ Information
+
+Logs channels should remain empty.
+
+====================================================
+6. REMOVE ALL REMAINING PLACEHOLDERS
+====================================================
+
+Search only modified files.
+
+Remove:
+
+TODO
+
+pass
+
+placeholder
+
+dummy
+
+mock
+
+fake
+
+temporary
+
+example text
+
+short descriptions
+
+Replace everything with real production code.
+
+====================================================
+7. FINAL QUALITY ASSURANCE
+====================================================
+
+Search for every command that still throws errors.
+
+Examples:
+
+Founder must...
+
+Missing config
+
+NoneType
+
+Guild not configured
+
+Application did not respond
+
+Missing permissions
+
+Fix every remaining issue.
+
+Commands should gracefully initialize missing data instead of failing.
+
+====================================================
+8. FINAL GOAL
+====================================================
+
+The bot should feel like a premium commercial Discord bot.
+
+The founder should only need to:
+
+1. Invite the bot.
+2. Run /setup.
+3. Everything works immediately.
+
+No additional configuration should be required unless the founder explicitly wants to customize settings.
+
+Do not stop until every modified feature reaches production quality.

@@ -1,0 +1,293 @@
+TASK #5 – Enterprise Architecture Hardening
+
+IMPORTANT
+
+Do NOT implement any new user-facing features.
+
+Do NOT improve embeds.
+
+Do NOT redesign the UI.
+
+Do NOT modify /setup layouts.
+
+Do NOT add premium content.
+
+This task is ONLY about making the architecture production-grade.
+
+The runtime stabilization task has already been completed.
+
+Now harden the entire architecture.
+
+========================================
+
+OBJECTIVES
+
+========================================
+
+1. DATABASE TRANSACTIONS
+
+Audit every multi-step operation.
+
+Examples:
+
+• Server setup
+
+• Ticket creation
+
+• Ticket close
+
+• Ticket deletion
+
+• Backup
+
+• Restore
+
+• Verification
+
+• Suggestions
+
+• Polls
+
+Any operation that performs multiple Discord API calls AND database writes must become transactional.
+
+Requirements:
+
+- rollback on failure
+
+- partial failures must never corrupt the database
+
+- never leave orphaned channels
+
+- never leave orphaned database rows
+
+- detailed logging
+
+========================================
+
+2. DATABASE MIGRATIONS
+
+Implement a migration system.
+
+Requirements:
+
+• schema_version table
+
+• numbered migrations
+
+• automatic upgrades
+
+• no destructive migrations
+
+• startup migration runner
+
+The bot must automatically migrate databases when updated.
+
+========================================
+
+3. PERSISTENT VIEWS
+
+Audit every discord.ui.View.
+
+Every persistent button/select menu must survive bot restarts.
+
+Examples:
+
+• Ticket Panel
+
+• Verification Panel
+
+• Suggestion Buttons
+
+• Poll Buttons
+
+• Role Buttons
+
+• Dashboard Buttons
+
+Requirements:
+
+- custom_id validation
+
+- persistent registration
+
+- automatic recovery on startup
+
+========================================
+
+4. COG LIFECYCLE
+
+Audit every Cog.
+
+Requirements:
+
+• no nested add_cog()
+
+• no recursive loading
+
+• no duplicate command registration
+
+• clean cog_load()
+
+• clean cog_unload()
+
+• proper cleanup
+
+========================================
+
+5. STARTUP ISOLATION
+
+One broken module must never stop the rest.
+
+Requirements:
+
+- extension dependency graph
+
+- isolated loading
+
+- startup report
+
+- failed modules disabled
+
+- remaining modules continue
+
+========================================
+
+6. CENTRALIZED ERROR HANDLING
+
+Audit every module.
+
+Requirements:
+
+- no duplicated try/except
+
+- custom exception hierarchy
+
+- user-friendly Discord errors
+
+- detailed developer logs
+
+- categorized exceptions
+
+========================================
+
+7. SQL SAFETY
+
+Audit every query.
+
+Requirements:
+
+• parameterized queries only
+
+• remove string interpolation
+
+• validate dynamic table names
+
+• protect against SQL injection
+
+========================================
+
+8. COMMAND REGISTRATION
+
+Audit slash commands.
+
+Requirements:
+
+• no duplicate groups
+
+• no duplicate names
+
+• consistent decorators
+
+• startup validation
+
+========================================
+
+9. BACKGROUND TASKS
+
+Audit every loop.
+
+Requirements:
+
+• restart-safe
+
+• exception-safe
+
+• graceful cancellation
+
+• health reporting
+
+• memory-safe
+
+========================================
+
+10. CODE QUALITY
+
+Improve maintainability.
+
+Requirements:
+
+• remove duplicated code
+
+• extract reusable helpers
+
+• improve typing
+
+• improve docstrings
+
+• improve logging
+
+• preserve backwards compatibility
+
+========================================
+
+VALIDATION
+
+========================================
+
+Before completion:
+
+✓ Import every module
+
+✓ Load every extension
+
+✓ Run migrations
+
+✓ Register every persistent view
+
+✓ Validate every command
+
+✓ Verify no duplicate commands
+
+✓ Verify transactions
+
+✓ Verify rollback
+
+✓ Verify startup isolation
+
+========================================
+
+OUTPUT REQUIRED
+
+Return:
+
+1. Every modified file.
+
+2. Every modified class.
+
+3. Every modified function.
+
+4. Architecture improvements.
+
+5. Validation performed.
+
+6. Remaining architectural limitations.
+
+Do NOT implement premium features yet.
+
+Do NOT implement placeholders yet.
+
+Do NOT improve embeds.
+
+Do NOT modify server layouts.
+
+Complete ONLY this architecture task.

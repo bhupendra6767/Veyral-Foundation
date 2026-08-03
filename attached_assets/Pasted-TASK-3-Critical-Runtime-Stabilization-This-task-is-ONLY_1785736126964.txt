@@ -1,0 +1,82 @@
+TASK #3 – Critical Runtime Stabilization
+
+This task is ONLY for runtime stability. Do NOT implement new features, redesign the UI, change embeds, or modify server layouts. Focus exclusively on eliminating runtime crashes and making the bot reliable.
+
+Using the audit as the source of truth, fix every critical and high-priority runtime issue.
+
+CRITICAL ISSUES TO FIX
+
+1. Fix discord.utils.timedelta usage.
+Replace it with datetime.timedelta everywhere in the project.
+
+2. Fix the Operations Dashboard.
+Resolve the wrong cog lookup causing KeyError and ensure dashboard statistics load correctly.
+
+3. Fix Backup/Restore.
+The restore system currently always returns True without restoring anything.
+Implement real restoration with validation, rollback on failure, and proper error reporting.
+
+4. Fix interaction.guild crashes.
+Every slash command, button, modal, and interaction must safely handle DM usage.
+Return a friendly message instead of crashing.
+
+5. Fix PremiumEmbed timestamp conflicts.
+Ensure timestamp handling never raises TypeError.
+
+6. Fix database initialization.
+No database function should execute before the database is connected.
+Raise meaningful exceptions instead of AttributeError.
+
+7. Fix InteractionResponded errors.
+Every interaction must respond exactly once.
+Long-running commands must immediately defer the interaction and use followup.send().
+
+8. Fix background task lifecycle.
+No tasks may start inside __init__.
+All loops must start in cog_load() or setup_hook() and stop cleanly in cog_unload().
+
+9. Fix startup resilience.
+One failing cog must NOT prevent the bot from starting.
+Each extension should load independently with detailed logging.
+
+10. Fix unbounded memory growth.
+Threat tracking and caches must implement eviction or expiration.
+
+11. Replace sys.exit() inside library classes with proper exceptions.
+The application entry point should decide whether to terminate.
+
+REQUIREMENTS
+
+• Maintain full backward compatibility.
+• Preserve all existing commands.
+• Preserve all databases.
+• Preserve slash command names.
+• Do not remove features.
+• Do not redesign architecture unless required for stability.
+• Use async best practices.
+• Follow discord.py 2.x standards.
+
+VALIDATION
+
+Before finishing:
+
+• Import every module successfully.
+• Load every extension.
+• Verify no startup exceptions.
+• Verify all slash commands register.
+• Verify every interaction responds.
+• Verify no RuntimeError or AttributeError remains.
+
+OUTPUT REQUIRED
+
+Return:
+
+1. Every file modified.
+2. Every function modified.
+3. Root cause of each bug.
+4. Exact fix applied.
+5. Manual runtime validation performed.
+6. Remaining known runtime issues (if any).
+
+Do NOT start Task #4 or Task #5.
+Only complete Task #3.
