@@ -146,10 +146,95 @@ class InfrastructureDatabase:
 
     # ── Reset ─────────────────────────────────────────────────────────────────
 
-    async def delete_all_guild_data(self, guild_id: int):
-        """Removes all Veyra-tracked records for a guild (used by /reset)."""
-        for table in ("veyra_roles", "veyra_channels", "veyra_panels", "veyra_guild_settings"):
-            await self.db.execute(f"DELETE FROM {table} WHERE guild_id = ?", (guild_id,))
-        # Also clear support and community settings if accessible
+    async def delete_all_guild_data(self, guild_id: int) -> int:
+        """Removes all Veyra-tracked records for a guild (used by /reset) and returns total cleared count."""
+        tables = [
+            "veyra_roles",
+            "veyra_channels",
+            "veyra_panels",
+            "veyra_security_settings",
+            "veyra_security_incidents",
+            "veyra_security_whitelist",
+            "veyra_security_punishments",
+            "veyra_automod_settings",
+            "veyra_automod_ignores",
+            "veyra_warnings",
+            "veyra_mod_history",
+            "veyra_raid_config",
+            "veyra_join_log",
+            "veyra_user_threat_scores",
+            "veyra_log_channels",
+            "veyra_lockdown_saved",
+            "veyra_community_settings",
+            "veyra_verification_logs",
+            "veyra_suggestions",
+            "veyra_polls",
+            "veyra_birthdays",
+            "veyra_member_activity",
+            "veyra_ticket_settings",
+            "veyra_tickets",
+            "veyra_ticket_transcripts",
+            "veyra_staff_performance",
+            "veyra_content_sources",
+            "veyra_published_content",
+            "veyra_content_routing",
+            "veyra_content_stats",
+            "veyra_youtube_channels",
+            "veyra_reddit_feeds",
+            "veyra_github_repos",
+            "veyra_mc_servers",
+            "veyra_system_metrics",
+            "veyra_daily_reports",
+            "veyra_recommendations",
+            "veyra_guild_settings"
+        ]
+
+        dependent_tables = [
+            ("veyra_suggestion_votes", "suggestion_id", "veyra_suggestions"),
+            ("veyra_poll_votes", "poll_id", "veyra_polls"),
+            ("veyra_ticket_notes", "ticket_id", "veyra_tickets"),
+        ]
+
+        total_cleared = 0
+
+        # Count records in direct tables
+        for table in tables:
+            try:
+                row = await self.db.fetchone(f"SELECT COUNT(*) FROM {table} WHERE guild_id = ?", (guild_id,))
+                if row:
+                    total_cleared += row[0]
+            except Exception as e:
+                log.warning(f"[InfraDB] Could not count records in {table}: {e}")
+
+        # Count records in dependent tables
+        for table, col, parent in dependent_tables:
+            try:
+                row = await self.db.fetchone(
+                    f"SELECT COUNT(*) FROM {table} WHERE {col} IN (SELECT {col} FROM {parent} WHERE guild_id = ?)",
+                    (guild_id,)
+                )
+                if row:
+                    total_cleared += row[0]
+            except Exception as e:
+                log.warning(f"[InfraDB] Could not count records in {table}: {e}")
+
+        # Delete dependent tables first to maintain constraint ordering
+        for table, col, parent in dependent_tables:
+            try:
+                await self.db.execute(
+                    f"DELETE FROM {table} WHERE {col} IN (SELECT {col} FROM {parent} WHERE guild_id = ?)",
+                    (guild_id,)
+                )
+            except Exception as e:
+                log.warning(f"[InfraDB] Could not delete from dependent table {table}: {e}")
+
+        # Delete from direct tables
+        for table in tables:
+            try:
+                await self.db.execute(f"DELETE FROM {table} WHERE guild_id = ?", (guild_id,))
+            except Exception as e:
+                log.warning(f"[InfraDB] Could not delete from table {table}: {e}")
+
         await self.db.commit()
-        log.info(f"[InfraDB] All guild data deleted for guild {guild_id}.")
+        log.info(f"[InfraDB] All guild data deleted for guild {guild_id}. Total records cleared: {total_cleared}")
+        return total_cleared

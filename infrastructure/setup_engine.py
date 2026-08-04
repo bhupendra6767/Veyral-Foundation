@@ -655,7 +655,7 @@ class SetupEngine:
         """
         Deletes every channel, category, thread, and role created by Veyra.
         Clears all Veyra database records for the guild.
-        Only removes items tracked in the database — never touches unregistered resources.
+        Removes both tracked items and any unregistered orphaned Veyra objects.
         Never deletes @everyone, the bot's own role, or roles positioned above the bot.
         """
         start_time = time.monotonic()
@@ -670,107 +670,137 @@ class SetupEngine:
             "execution_time": 0.0,
         }
 
+        # Define Veyra standard object names (case-insensitive sets)
+        standard_category_names_lower = {name.lower() for name in self.CATEGORIES.values()}
+
+        standard_channel_names_lower = set()
+        for cat_id, ch_list in self.CHANNELS.items():
+            for ch_id, ch_pretty, _, _, _ in ch_list:
+                standard_channel_names_lower.add(ch_pretty.lower())
+        extra_log_channels = {"ticket-logs", "join-logs", "security-logs", "voice-logs", "audit-logs", "bot-logs"}
+        for ch_name in extra_log_channels:
+            standard_channel_names_lower.add(ch_name.lower())
+
+        standard_role_names_lower = {pretty_name.lower() for _, pretty_name, _, _, _, _ in self.ROLES}
+        standard_role_names_lower.add("verified")
+        standard_role_names_lower.add("birthday")
+        standard_role_names_lower.add("🎂・birthday")
+
+        # Tracked channels/categories from DB
+        tracked_channel_ids = set()
+        tracked_category_ids = set()
+        try:
+            db_channels = await self.db.get_all_channels(guild.id)
+            for purpose, ch_id, cat_id in db_channels:
+                if purpose.startswith("category_"):
+                    tracked_category_ids.add(ch_id)
+                else:
+                    tracked_channel_ids.add(ch_id)
+        except Exception as e:
+            log.warning(f"[Reset] Could not get tracked channels from DB: {e}")
+
+        # Tracked roles from DB
+        tracked_role_ids = set()
+        try:
+            db_roles = await self.db.get_all_roles(guild.id)
+            for role_type, role_id in db_roles:
+                tracked_role_ids.add(role_id)
+        except Exception as e:
+            log.warning(f"[Reset] Could not get tracked roles from DB: {e}")
+
+        # Classify guild channels into categories and other channels
+        categories_to_delete = []
+        channels_to_delete = []
+
+        for ch in guild.channels:
+            if isinstance(ch, discord.CategoryChannel):
+                if ch.id in tracked_category_ids or ch.name.lower() in standard_category_names_lower:
+                    categories_to_delete.append(ch)
+            else:
+                is_ticket = ch.name.lower().startswith("ticket-")
+                if (ch.id in tracked_channel_ids or
+                    ch.name.lower() in standard_channel_names_lower or
+                    is_ticket):
+                    channels_to_delete.append(ch)
+
+        # Filter guild roles that should be deleted
+        roles_to_delete = []
         bot_top_position = guild.me.top_role.position if guild.me else 0
 
-        # Collect all tracked channels and separate categories
-        channels = await self.db.get_all_channels(guild.id)
-        category_ids = set()
-        channel_objects = []
-
-        for purpose, ch_id, cat_id in channels:
-            if purpose.startswith("category_"):
-                category_ids.add(ch_id)
+        for role in guild.roles:
+            if role.id == guild.default_role.id:
                 continue
-            channel = guild.get_channel(ch_id)
-            if channel:
-                channel_objects.append(channel)
 
-        # Delete threads inside tracked channels before deleting the channels
-        for channel in channel_objects:
+            is_candidate = (
+                role.id in tracked_role_ids or
+                role.name.lower() in standard_role_names_lower
+            )
+
+            if is_candidate:
+                if role.managed:
+                    log.warning(f"[Reset] Skipping managed/bot role '{role.name}' — will not delete.")
+                    summary["skipped"] += 1
+                    continue
+                if role.position >= bot_top_position:
+                    log.warning(f"[Reset] Skipping role '{role.name}' — positioned at or above bot's top role.")
+                    summary["skipped"] += 1
+                    continue
+                roles_to_delete.append(role)
+
+        # Delete active threads inside the channels to be deleted
+        for channel in channels_to_delete:
             if hasattr(channel, "threads"):
                 for thread in list(channel.threads):
                     try:
                         await self.request_with_retry(thread.delete, reason="Veyra Enterprise Reset")
                         summary["threads_deleted"] += 1
-                        await asyncio.sleep(0.2)
+                        await asyncio.sleep(0.1)
                     except discord.NotFound:
                         pass
                     except Exception as e:
-                        summary["errors"].append(f"Could not delete thread {thread.id}: {e}")
+                        summary["errors"].append(f"Could not delete thread {thread.name} (id={thread.id}): {e}")
 
-        # Delete tracked text/voice channels
-        for channel in channel_objects:
+        # Delete channels
+        for channel in channels_to_delete:
             try:
                 await self.request_with_retry(channel.delete, reason="Veyra Enterprise Reset")
                 summary["channels_deleted"] += 1
-                await asyncio.sleep(0.3)
+                await asyncio.sleep(0.1)
             except discord.NotFound:
                 pass
             except Exception as e:
-                summary["errors"].append(f"Could not delete channel {channel.id}: {e}")
+                summary["errors"].append(f"Could not delete channel {channel.name} (id={channel.id}): {e}")
 
-        # Delete registered categories
-        for cat_ch_id in category_ids:
-            cat = guild.get_channel(cat_ch_id)
-            if cat:
-                try:
-                    await self.request_with_retry(cat.delete, reason="Veyra Enterprise Reset")
-                    summary["categories_deleted"] += 1
-                    await asyncio.sleep(0.3)
-                except discord.NotFound:
-                    pass
-                except Exception as e:
-                    summary["errors"].append(f"Could not delete category {cat_ch_id}: {e}")
+        # Delete categories
+        for cat in categories_to_delete:
+            try:
+                await self.request_with_retry(cat.delete, reason="Veyra Enterprise Reset")
+                summary["categories_deleted"] += 1
+                await asyncio.sleep(0.1)
+            except discord.NotFound:
+                pass
+            except Exception as e:
+                summary["errors"].append(f"Could not delete category {cat.name} (id={cat.id}): {e}")
 
-        # Delete registered roles — safety: skip @everyone, bot role, roles above the bot
-        roles = await self.db.get_all_roles(guild.id)
-        for role_type, role_id in roles:
-            role = guild.get_role(role_id)
-            if not role:
-                continue
-            # Safety guards
-            if role.id == guild.default_role.id:
-                log.warning(f"[Reset] Skipping @everyone — will not delete.")
-                summary["skipped"] += 1
-                continue
-            if role.managed:  # Bot-integration managed roles
-                log.warning(f"[Reset] Skipping managed/bot role '{role.name}' — will not delete.")
-                summary["skipped"] += 1
-                continue
-            if role.position >= bot_top_position:
-                log.warning(f"[Reset] Skipping role '{role.name}' — positioned at or above bot's top role.")
-                summary["skipped"] += 1
-                continue
+        # Delete roles
+        for role in roles_to_delete:
             try:
                 await self.request_with_retry(role.delete, reason="Veyra Enterprise Reset")
                 summary["roles_deleted"] += 1
-                await asyncio.sleep(0.3)
+                await asyncio.sleep(0.1)
             except discord.NotFound:
                 pass
             except Exception as e:
-                summary["errors"].append(f"Could not delete role {role_id}: {e}")
+                summary["errors"].append(f"Could not delete role {role.name} (id={role.id}): {e}")
 
-        # Clear all DB records for this guild
-        await self.db.delete_all_guild_data(guild.id)
-
-        # Clear community/support settings
+        # Clear all DB records for this guild and return total cleared count
         try:
-            raw_db = self.db.db
-            await raw_db.execute("DELETE FROM community_settings WHERE guild_id = ?", (guild.id,))
-            await raw_db.execute("DELETE FROM verification_settings WHERE guild_id = ?", (guild.id,))
-            await raw_db.execute("DELETE FROM suggestion_settings WHERE guild_id = ?", (guild.id,))
-            await raw_db.commit()
+            db_cleared = await self.db.delete_all_guild_data(guild.id)
+            summary["db_records_cleared"] = db_cleared
         except Exception as e:
-            log.warning(f"[Reset] Could not clear community settings (non-fatal): {e}")
+            log.error(f"[Reset] Failed to clear DB records: {e}")
+            summary["errors"].append(f"Database reset error: {e}")
 
-        try:
-            raw_db = self.db.db
-            await raw_db.execute("DELETE FROM ticket_settings WHERE guild_id = ?", (guild.id,))
-            await raw_db.commit()
-        except Exception as e:
-            log.warning(f"[Reset] Could not clear ticket settings (non-fatal): {e}")
-
-        summary["db_records_cleared"] = len(channels) + len(roles)
         summary["execution_time"] = round(time.monotonic() - start_time, 2)
         log.info(
             f"[Reset] Guild {guild.id} fully reset — "
